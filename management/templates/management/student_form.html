@@ -1,0 +1,17 @@
+{% extends "management/base.html" %}
+
+{% block title %}Add Student{% endblock %}
+{% block header %}Add New Student{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Save Student</button>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
